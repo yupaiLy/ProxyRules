@@ -1,7 +1,7 @@
 """Refresh the entire reviewed source set. Publish only a fully validated batch."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -101,7 +101,8 @@ def sync(offline):
             check_delta(str(relative), old, [x for x in body.splitlines() if not x.startswith("#")])
         pending[path] = body
     print(json.dumps(counts, indent=2))
-    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    beijing = timezone(timedelta(hours=8), name="北京时间")
+    timestamp = datetime.now(beijing).strftime("%Y-%m-%d %H:%M 北京时间")
     readme = ROOT / "README.md"
     previous_readme = readme.read_text()
     updated_timestamp = timestamp if pending else content_timestamp(previous_readme)
