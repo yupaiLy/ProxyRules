@@ -44,12 +44,20 @@ def check_delta(name, before, after):
         raise ValueError(f"{name}: too many replaced entries")
 
 
-def update_readme(previous, counts, timestamp):
+def content_timestamp(previous):
+    match = re.search(r"最近一次内容更新为 ([^，\\n]+)，", previous)
+    if not match:
+        raise ValueError("missing content update timestamp")
+    return match.group(1)
+
+
+def update_readme(previous, counts, checked_timestamp, updated_timestamp):
     title = "<!-- sync:start -->"
     end = "<!-- sync:end -->"
     if previous.count(title) != 1 or previous.count(end) != 1:
         raise ValueError("missing README markers")
-    lines = [title, f"最近一次内容更新为 {timestamp}，共跟踪 {len(SOURCES)} 个源文件。",
+    lines = [title, f"最近一次检查为 {checked_timestamp}。",
+             f"最近一次内容更新为 {updated_timestamp}，共跟踪 {len(SOURCES)} 个源文件。",
              "", "| 客户端 | 订阅 | 规则数 |", "| --- | --- | ---: |"]
     for client, groups in counts.items():
         for group, count in groups.items():
@@ -93,13 +101,11 @@ def sync(offline):
             check_delta(str(relative), old, [x for x in body.splitlines() if not x.startswith("#")])
         pending[path] = body
     print(json.dumps(counts, indent=2))
-    if not pending:
-        print("No rule changes")
-        return
-
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     readme = ROOT / "README.md"
-    pending[readme] = update_readme(readme.read_text(), counts, timestamp)
+    previous_readme = readme.read_text()
+    updated_timestamp = timestamp if pending else content_timestamp(previous_readme)
+    pending[readme] = update_readme(previous_readme, counts, timestamp, updated_timestamp)
     for path, text in pending.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         temp = path.with_suffix(".tmp")
