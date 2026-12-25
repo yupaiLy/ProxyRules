@@ -92,7 +92,7 @@ https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/Proxy.list, 
 </details>
 
 <!-- sync:start -->
-最近一次检查为 2026-12-25 19:27 北京时间。
+最近一次检查为 2026-12-26 03:23 北京时间。
 最近一次内容更新为 2026-12-25 18:56 北京时间，共跟踪 36 个源文件。
 
 | 客户端 | 订阅 | 规则数 |
