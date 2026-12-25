@@ -1,0 +1,128 @@
+[General]
+ip-mode = v4-only
+ipv6-vif = off
+dns-server = system
+doh-server = https://1.12.12.12/dns-query,https://120.53.53.53/dns-query
+doq-server = quic://223.5.5.5,quic://223.6.6.6
+sni-sniffing = true
+disable-stun = true
+dns-reject-mode = LoopbackIP
+domain-reject-mode = DNS
+udp-fallback-mode = REJECT
+interface-mode = auto
+test-timeout = 5
+disconnect-on-policy-change = false
+internet-test-url = http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url = https://google.com
+resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url = https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url = https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+real-ip = *.srv.nintendo.net,*.stun.playstation.net,xbox.*.microsoft.com,*.xboxlive.com,*.battlenet.com.cn,*.battlenet.com,*.blzstatic.cn,*.battle.net
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local,e.crashlynatics.com
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+[Remote Filter]
+香港筛选 = NameRegex, FilterKey = "(?i).*(香港|Hong Kong|HongKong|HK|🇭🇰).*"
+台湾筛选 = NameRegex, FilterKey = "(?i).*(台湾|臺灣|Taiwan|TW|🇹🇼).*"
+新加坡筛选 = NameRegex, FilterKey = "(?i).*(新加坡|Singapore|SG|🇸🇬).*"
+日本筛选 = NameRegex, FilterKey = "(?i).*(日本|Japan|JP|Tokyo|Osaka|🇯🇵).*"
+美国筛选 = NameRegex, FilterKey = "(?i).*(美国|美國|United States|USA|US|America|🇺🇸).*"
+香港IEPL筛选 = NameRegex, FilterKey = "(?i).*((香港|Hong Kong|HongKong|HK|🇭🇰).*IEPL|IEPL.*(香港|Hong Kong|HongKong|HK|🇭🇰)).*"
+台湾IEPL筛选 = NameRegex, FilterKey = "(?i).*((台湾|臺灣|Taiwan|TW|🇹🇼|🇨🇳).*IEPL|IEPL.*(台湾|臺灣|Taiwan|TW|🇹🇼|🇨🇳)).*"
+新加坡IEPL筛选 = NameRegex, FilterKey = "(?i).*((新加坡|Singapore|SG|🇸🇬).*IEPL|IEPL.*(新加坡|Singapore|SG|🇸🇬)).*"
+日本IEPL筛选 = NameRegex, FilterKey = "(?i).*((日本|Japan|JP|Tokyo|Osaka|🇯🇵).*IEPL|IEPL.*(日本|Japan|JP|Tokyo|Osaka|🇯🇵)).*"
+美国IEPL筛选 = NameRegex, FilterKey = "(?i).*((美国|美國|United States|USA|US|America|🇺🇸).*IEPL|IEPL.*(美国|美國|United States|USA|US|America|🇺🇸)).*"
+加拿大筛选 = NameRegex, FilterKey = "(?i).*(加拿大|Canada|CA|🇨🇦).*"
+英国筛选 = NameRegex, FilterKey = "(?i).*(英国|英國|United Kingdom|UK|Britain|🇬🇧).*"
+德国筛选 = NameRegex, FilterKey = "(?i).*(德国|德國|Germany|DE|🇩🇪).*"
+荷兰筛选 = NameRegex, FilterKey = "(?i).*(荷兰|荷蘭|Netherlands|NL|🇳🇱).*"
+意大利筛选 = NameRegex, FilterKey = "(?i).*(意大利|Italy|IT|🇮🇹).*"
+西班牙筛选 = NameRegex, FilterKey = "(?i).*(西班牙|Spain|ES|🇪🇸).*"
+土耳其筛选 = NameRegex, FilterKey = "(?i).*(土耳其|Turkey|🇹🇷).*"
+澳大利亚筛选 = NameRegex, FilterKey = "(?i).*(澳大利亚|澳洲|Australia|AU|🇦🇺).*"
+阿根廷筛选 = NameRegex, FilterKey = "(?i).*(阿根廷|Argentina|AR|🇦🇷).*"
+巴西筛选 = NameRegex, FilterKey = "(?i).*(巴西|Brazil|BR|🇧🇷).*"
+智利筛选 = NameRegex, FilterKey = "(?i).*(智利|Chile|CL|🇨🇱).*"
+韩国筛选 = NameRegex, FilterKey = "(?i).*(韩国|韓國|Korea|South Korea|KR|🇰🇷).*"
+印度筛选 = NameRegex, FilterKey = "(?i).*(印度|India|IN|🇮🇳).*"
+以色列筛选 = NameRegex, FilterKey = "(?i).*(以色列|Israel|IL|🇮🇱).*"
+泰国筛选 = NameRegex, FilterKey = "(?i).*(泰国|泰國|Thailand|TH|🇹🇭).*"
+越南筛选 = NameRegex, FilterKey = "(?i).*(越南|Vietnam|VN|🇻🇳).*"
+马来西亚筛选 = NameRegex, FilterKey = "(?i).*(马来西亚|馬來西亞|Malaysia|MY|🇲🇾).*"
+南非筛选 = NameRegex, FilterKey = "(?i).*(南非|South Africa|Johannesburg|ZA|🇿🇦).*"
+全球筛选 = NameRegex, FilterKey = "(?i)^(?!.*(expire|expired|剩余|流量|到期|套餐|官网|重置|时间|traffic|date|official|subscription|订阅|入口|网址|更新)).+$"
+[Proxy Group]
+节点选择 = select, 自动选择, 香港节点, 新加坡节点, 日本节点, 美国节点, 台湾节点, 英国节点, 土耳其节点, 印度节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Server.png
+海外 AI = select, 新加坡节点, 日本节点, 美国节点, 台湾节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Global.png
+OpenAI = select, 海外 AI, 新加坡节点, 日本节点, 美国节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/ChatGPT.png
+Anthropic = select, 海外 AI, 新加坡节点, 日本节点, 美国节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Claude.png
+Google AI = select, 海外 AI, 新加坡节点, 日本节点, 美国节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Gemini.png
+流媒体 = select, 节点选择, 香港节点, 新加坡节点, 日本节点, 美国节点, 台湾节点, 英国节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Streaming.png
+Telegram = select, 节点选择, 香港节点, 新加坡节点, 日本节点, 美国节点, 英国节点, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Telegram.png
+手动切换 = select, 全球筛选, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Manual.png
+自动选择 = url-test, 全球筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 80, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Speedtest.png
+香港节点 = url-test, 香港筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/HK.png
+新加坡节点 = url-test, 新加坡筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/SG.png
+日本节点 = url-test, 日本筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/JP.png
+美国节点 = url-test, 美国筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/US.png
+台湾节点 = url-test, 台湾筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/TW.png
+英国节点 = url-test, 英国筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/GB.png
+土耳其节点 = url-test, 土耳其筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/TR.png
+印度节点 = url-test, 印度筛选, url = http://www.gstatic.com/generate_204, interval = 600, tolerance = 100, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/IN.png
+全球直连 = select, DIRECT, 节点选择, 自动选择, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Direct.png
+广告拦截 = select, REJECT, DIRECT, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Reject.png
+漏网之鱼 = select, 节点选择, 自动选择, DIRECT, 手动切换, img-url = https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Icons/Final.png
+[Rule]
+DOMAIN-SUFFIX,msmp.abchina.com.cn,REJECT
+IP-CIDR,100.64.0.0/10,Tailscale,no-resolve
+IP-CIDR6,fd7a:115c:a1e0::/48,Tailscale,no-resolve
+DOMAIN,wd-turbo.com,DIRECT
+DOMAIN-SUFFIX,zte.home,DIRECT
+DOMAIN-SUFFIX,chaoshutec.com,DIRECT
+DOMAIN-SUFFIX,binance.com,日本节点
+FINAL,漏网之鱼
+[Remote Rule]
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Rules/Direct.list, policy=DIRECT, tag=ProxyRules-Direct, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Rules/OpenAI.list, policy=OpenAI, tag=ProxyRules-OpenAI, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Rules/Anthropic.list, policy=Anthropic, tag=ProxyRules-Anthropic, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Rules/GoogleAI.list, policy=Google AI, tag=ProxyRules-GoogleAI, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Rules/OverseasAI.list, policy=海外 AI, tag=ProxyRules-OverseasAI, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/Proxy.list, policy=节点选择, tag=PR-Proxy, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/LocalServices.list, policy=DIRECT, tag=PR-LocalServices, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/Streaming.list, policy=流媒体, tag=PR-Streaming, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/TelegramIP.list, policy=Telegram, tag=PR-TelegramIP, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/Telegram.list, policy=Telegram, tag=PR-Telegram, enabled=true
+https://raw.githubusercontent.com/yupaiLy/ProxyRules/main/Dist/Loon/Ads.list, policy=广告拦截, tag=PR-Ads, enabled=true
+https://rule.kelee.one/Loon/iCloud.lsr, policy=DIRECT, tag=iCloud.lsr, enabled=true
+https://rule.kelee.one/Loon/ZhongXingTongXun.lsr, policy=DIRECT, tag=ZhongXingTongXun.lsr, enabled=true
+https://rule.kelee.one/Loon/WeType.lsr, policy=DIRECT, tag=WeType.lsr, enabled=true
+https://rule.kelee.one/Loon/Tencent.lsr, policy=DIRECT, tag=Tencent.lsr, enabled=true
+https://rule.kelee.one/Loon/Eleme.lsr, policy=DIRECT, tag=Eleme.lsr, enabled=true
+https://rule.kelee.one/Loon/Alibaba.lsr, policy=DIRECT, tag=Alibaba.lsr, enabled=true
+https://rule.kelee.one/Loon/AliPay.lsr, policy=DIRECT, tag=AliPay.lsr, enabled=true
+https://rule.kelee.one/Loon/XiaoMi.lsr, policy=DIRECT, tag=XiaoMi.lsr, enabled=true
+https://rule.kelee.one/Loon/WeChat.lsr, policy=DIRECT, tag=WeChat.lsr, enabled=true
+https://rule.kelee.one/Loon/Youku.lsr, policy=DIRECT, tag=Youku.lsr, enabled=true
+https://rule.kelee.one/Loon/MeiTuan.lsr, policy=DIRECT, tag=MeiTuan.lsr, enabled=true
+https://rule.kelee.one/Loon/Claude.lsr, policy=Anthropic, tag=Claude.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaUnicom.lsr, policy=DIRECT, tag=ChinaUnicom.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaMobile.lsr, policy=DIRECT, tag=ChinaMobile.lsr, enabled=true
+https://rule.kelee.one/Loon/CaiNiao.lsr, policy=DIRECT, tag=CaiNiao.lsr, enabled=true
+https://rule.kelee.one/Loon/Anthropic.lsr, policy=Anthropic, tag=Anthropic.lsr, enabled=true
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+https://rule.kelee.one/Loon/12306.lsr, policy=DIRECT, tag=12306.lsr, enabled=true
+https://rule.kelee.one/Loon/XiaoHongShu.lsr, policy=DIRECT, tag=XiaoHongShu.lsr, enabled=true
+https://rule.kelee.one/Loon/XianYu.lsr, policy=DIRECT, tag=XianYu.lsr, enabled=true
+https://rule.kelee.one/Loon/DouYin.lsr, policy=DIRECT, tag=DouYin.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaTelecom.lsr, policy=DIRECT, tag=ChinaTelecom.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaMax.lsr, policy=DIRECT, tag=ChinaMax.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaIPsBGP.lsr, policy=DIRECT, tag=ChinaIPsBGP.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaIPs.lsr, policy=DIRECT, tag=ChinaIPs.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaDNS.lsr, policy=DIRECT, tag=ChinaDNS.lsr, enabled=true
+https://rule.kelee.one/Loon/ChinaASN.lsr, policy=DIRECT, tag=ChinaASN.lsr, enabled=true
+https://rule.kelee.one/Loon/China.lsr, policy=DIRECT, tag=China.lsr, enabled=true
+https://rule.kelee.one/Loon/BiliBili.lsr, policy=DIRECT, tag=BiliBili.lsr, enabled=true
+https://rule.kelee.one/Loon/Apple.lsr, policy=DIRECT, tag=Apple.lsr, enabled=true
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=流媒体, tag=TikTok, enabled=true
+https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=自动选择, tag=Speedtest Intl, enabled=true
+https://rule.kelee.one/Loon/Netflix.lsr, policy=流媒体, tag=Netflix, enabled=true

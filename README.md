@@ -12,7 +12,7 @@ Loon 和 Surge 共用以下域名列表。每个客户端在本地指定策略�
 | [GoogleAI](Rules/GoogleAI.list) | Google AI | Gemini、AI Studio、NotebookLM 等 |
 | [OverseasAI](Rules/OverseasAI.list) | 海外 AI | Copilot、Cursor、Grok、Perplexity 等 |
 
-[策略图标与来源](Icons/README.md)
+[策略图标与来源](Icons/README.md) · [公开配置模板](Configs/README.md)
 
 ## 接入
 

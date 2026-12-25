@@ -27,7 +27,11 @@ def check_files():
             if not path.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
                 sys.exit(f"{rel}: invalid PNG")
             continue
-        if path.suffix.lower() in {".lcf", ".conf", ".p12", ".key", ".pem", ".env", ".zip"}:
+        public_config = rel.as_posix() in {
+            "Configs/Loon-public.lcf",
+            "Configs/Surge-public.conf",
+        }
+        if path.suffix.lower() in {".lcf", ".conf", ".p12", ".key", ".pem", ".env", ".zip"} and not public_config:
             sys.exit(f"{rel}: private file type")
         if SENSITIVE.search(path.read_text(encoding="utf-8")):
             sys.exit(f"{rel}: possible credential or subscription")
