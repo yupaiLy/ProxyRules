@@ -17,5 +17,5 @@ https://example.com/replace-with-your-node-subscription
 
 这两份文件只保留分流相关内容。节点列表、机场订阅地址、订阅凭据、MITM 证书与密码、Tailscale 密钥、本地 API、插件和脚本均已移除。策略组保留当前名称和排序。
 
-文件中的规则地址指向本仓库和公开上游，方便查看当前分流结构。GitHub Actions 会检查文件中没有注释、私有地址、证书、密码和额外订阅凭据。
+两端按相同顺序订阅 [Rules](../Rules) 和 [Dist/Shared](../Dist/Shared)。GitHub Actions 校验两份模板的订阅地址、策略和顺序，并检查国内直连、海外 AI 与其他服务的分流结果。
 

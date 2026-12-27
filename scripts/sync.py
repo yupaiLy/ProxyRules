@@ -15,6 +15,8 @@ PREFIX = {
     "ACL4SSR": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/",
     "V2Fly": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
     "Sukka": "https://ruleset.skk.moe/List/",
+    "Loyalsoldier": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/",
+    "ASN-China": "https://raw.githubusercontent.com/missuo/ASN-China/main/",
 }
 LIMIT = 4 * 1024 * 1024
 
@@ -59,9 +61,8 @@ def update_readme(previous, counts, checked_timestamp, updated_timestamp):
     lines = [title, f"最近一次检查为 {checked_timestamp}。",
              f"最近一次内容更新为 {updated_timestamp}，共跟踪 {len(SOURCES)} 个源文件。",
              "", "| 客户端 | 订阅 | 规则数 |", "| --- | --- | ---: |"]
-    for client, groups in counts.items():
-        for group, count in groups.items():
-            lines.append(f"| {client} | [{group}](Dist/{client}/{group}.list) | {count} |")
+    for group, count in counts["Shared"].items():
+        lines.append(f"| Loon 和 Surge | [{group}](Dist/Shared/{group}.list) | {count} |")
     lines.extend(["", "| 上游文件 | 许可 |", "| --- | --- |"])
     for name, url in SOURCES.items():
         origin = provider(name)

@@ -8,7 +8,7 @@ PUBLIC_NODE_PLACEHOLDER = "https://example.com/replace-with-your-node-subscripti
 REQUIRED = {"Direct", "OpenAI", "Anthropic", "GoogleAI", "OverseasAI"}
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 SENSITIVE = re.compile(
-    r"(?i)(?:ca-p12|ca-passphrase|auth-key|http-api|password)\s*="
+    r"(?i)(?:ca-p12|ca-passphrase|auth-key|http-api|password|policy-path)\s*="
     r"|[?&](?:access_token|token|key|secret|password)="
     r"|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_\w{40,}"
     r"|https?://[^/\s]+:[^/\s]+@"
@@ -35,8 +35,8 @@ def check_files():
         if path.suffix.lower() in {".lcf", ".conf", ".p12", ".key", ".pem", ".env", ".zip"} and not public_config:
             sys.exit(f"{rel}: private file type")
         content = path.read_text(encoding="utf-8")
-        if public_config:
-            content = content.replace("policy-path=" + PUBLIC_NODE_PLACEHOLDER, "")
+        if rel.as_posix() == "Configs/Surge-public.conf":
+            content = re.sub(r"policy-path\s*=\s*" + re.escape(PUBLIC_NODE_PLACEHOLDER) + ",", "", content, count=1)
         if SENSITIVE.search(content):
             sys.exit(f"{rel}: possible credential or subscription")
 

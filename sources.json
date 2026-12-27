@@ -34,5 +34,13 @@
   "V2Msn": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/msn",
   "V2GooglePlay": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-play",
   "V2GoogleTrustServices": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-trust-services",
-  "TelegramIP": "https://ruleset.skk.moe/List/ip/telegram.conf"
+  "TelegramIP": "https://ruleset.skk.moe/List/ip/telegram.conf",
+  "ChinaDirect": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/direct.txt",
+  "ChinaCIDR": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/cncidr.txt",
+  "ChinaASN": "https://raw.githubusercontent.com/missuo/ASN-China/main/ASN.China.list",
+  "Apple": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list",
+  "V2Apple": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/apple",
+  "V2iCloud": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/icloud",
+  "V2TikTok": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/tiktok",
+  "Speedtest": "https://ruleset.skk.moe/List/domainset/speedtest.conf"
 }

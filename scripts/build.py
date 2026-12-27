@@ -7,6 +7,7 @@ from pathlib import Path
 from validate import ROOT, check_rules
 
 SOURCES = json.loads((ROOT / "sources.json").read_text())
+# The original URLs stay live for profiles imported before the shared feed.
 RECIPES = {
     "Surge": {
         "Ads": "BanAD BanProgramAD",
@@ -29,7 +30,25 @@ RECIPES = {
         "Proxy": "V2Google V2GooglePlay V2GoogleTrustServices ProxyGFWlist",
     },
 }
-LICENSES = {"V2Fly": "MIT", "ACL4SSR": "CC-BY-SA-4.0", "Sukka": "AGPL-3.0"}
+SHARED = {
+    "Ads": ("广告拦截", "BanAD BanProgramAD"),
+    "Telegram": ("Telegram", "Telegram V2Telegram"),
+    "TelegramIP": ("Telegram", "TelegramIP"),
+    "Streaming": ("流媒体", "YouTube V2Youtube Netflix V2TikTok ProxyMedia"),
+    "LocalServices": ("DIRECT", "Bilibili NetEaseMusic Microsoft V2Microsoft V2Bing V2Onedrive V2MicrosoftPki V2Msn"),
+    "AppleCN": ("DIRECT", "AppleCN"),
+    "Apple": ("DIRECT", "Apple V2Apple V2iCloud"),
+    "Services": ("节点选择", "GoogleFCM Epic Origin Sony Steam Nintendo"),
+    "China": ("DIRECT", "LocalAreaNetwork UnBan GoogleCN SteamCN ChinaMedia ChinaDomain ChinaCompanyIp"),
+    "ChinaDomains": ("DIRECT", "ChinaDirect"),
+    "Proxy": ("节点选择", "V2Google V2GooglePlay V2GoogleTrustServices ProxyGFWlist"),
+    "Speedtest": ("自动选择", "Speedtest"),
+    "ChinaIP": ("DIRECT", "ChinaCIDR"),
+    "ChinaASN": ("DIRECT", "ChinaASN"),
+}
+RECIPES["Shared"] = {group: names for group, (_, names) in SHARED.items()}
+LICENSES = {"V2Fly": "MIT", "ACL4SSR": "CC-BY-SA-4.0", "Sukka": "AGPL-3.0",
+            "Loyalsoldier": "GPL-3.0", "ASN-China": "MIT"}
 SAFE_REGEX = {
     r"^https?:\/\/int[\w-\.]+iqiyi\.com",
     r"^https?:\/\/www\.amazon\.com\/(Amazon-Video|gp\/video)\/",
@@ -40,9 +59,13 @@ LABEL = re.compile(r"[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?")
 
 
 def provider(name):
+    if name in {"ChinaDirect", "ChinaCIDR"}:
+        return "Loyalsoldier"
+    if name == "ChinaASN":
+        return "ASN-China"
     if name.startswith("V2"):
         return "V2Fly"
-    return "Sukka" if name in {"AppleCN", "TelegramIP"} else "ACL4SSR"
+    return "Sukka" if name in {"AppleCN", "TelegramIP", "Speedtest"} else "ACL4SSR"
 
 
 def path_for(name):
@@ -87,6 +110,18 @@ def parse(name, text):
         line = raw.strip()
         if not line or line.startswith(("#", "//", ";")) or line in SKIP:
             continue
+        if name == "ChinaASN":
+            match = re.fullmatch(r"IP-ASN,(\d{1,10})", line.partition("//")[0].strip())
+            if not match or not 1 <= int(match[1]) < 4294967295:
+                raise ValueError(f"{name}:{index}: invalid ASN")
+            rules.append(f"IP-ASN,{int(match[1])},no-resolve")
+            continue
+        if name == "ChinaDirect" and not line.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")):
+            raise ValueError(f"{name}:{index}: expected a domain")
+        if name == "ChinaCIDR" and not line.startswith(("IP-CIDR,", "IP-CIDR6,")):
+            raise ValueError(f"{name}:{index}: expected a network")
+        if name == "Speedtest":
+            line = "DOMAIN-SUFFIX," + line[1:] if line.startswith(".") else "DOMAIN," + line
         if provider(name) == "V2Fly":
             # Consume only the named file. For example, Microsoft includes GitHub.
             words = line.partition("#")[0].split()
@@ -144,7 +179,7 @@ def build(sources):
             providers = sorted({provider(n) for n in names.split()})
             for name in names.split():
                 for rule in sources[name]:
-                    if client == "Loon" and rule.startswith(("PROCESS-NAME,", "URL-REGEX,")):
+                    if client != "Surge" and rule.startswith(("PROCESS-NAME,", "URL-REGEX,")):
                         continue
                     if rule in seen or covered(rule, *personal):
                         continue
