@@ -93,8 +93,8 @@ FINAL,漏网之鱼,dns-failed
 GitHub Actions 计划每 6 小时检查一次，也可以手动运行。下载失败、格式异常、规则数量骤变或测试失败时，工作流会停止发布。每次成功检查都会更新北京时间。规则变化时一同提交快照和生成文件。两份模板的地址、策略、顺序以及国内和海外域名样本都会在发布前校验。
 
 <!-- sync:start -->
-最近一次检查为 2026-12-29 07:26 北京时间。
-最近一次内容更新为 2026-12-29 07:26 北京时间，共跟踪 44 个源文件。
+最近一次检查为 2026-12-29 16:29 北京时间。
+最近一次内容更新为 2026-12-29 16:29 北京时间，共跟踪 44 个源文件。
 
 | 客户端 | 订阅 | 规则数 |
 | --- | --- | ---: |
@@ -104,12 +104,12 @@ GitHub Actions 计划每 6 小时检查一次，也可以手动运行。下载�
 | Loon 和 Surge | [Streaming](Dist/Shared/Streaming.list) | 520 |
 | Loon 和 Surge | [LocalServices](Dist/Shared/LocalServices.list) | 501 |
 | Loon 和 Surge | [AppleCN](Dist/Shared/AppleCN.list) | 9 |
-| Loon 和 Surge | [Apple](Dist/Shared/Apple.list) | 918 |
+| Loon 和 Surge | [Apple](Dist/Shared/Apple.list) | 919 |
 | Loon 和 Surge | [Services](Dist/Shared/Services.list) | 94 |
 | Loon 和 Surge | [China](Dist/Shared/China.list) | 929 |
 | Loon 和 Surge | [ChinaDomains](Dist/Shared/ChinaDomains.list) | 107417 |
 | Loon 和 Surge | [Proxy](Dist/Shared/Proxy.list) | 7338 |
-| Loon 和 Surge | [Speedtest](Dist/Shared/Speedtest.list) | 3619 |
+| Loon 和 Surge | [Speedtest](Dist/Shared/Speedtest.list) | 3620 |
 | Loon 和 Surge | [ChinaIP](Dist/Shared/ChinaIP.list) | 5362 |
 | Loon 和 Surge | [ChinaASN](Dist/Shared/ChinaASN.list) | 5231 |
 
